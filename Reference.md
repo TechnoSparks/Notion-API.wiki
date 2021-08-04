@@ -7,7 +7,7 @@ When a Notion-API object is instantiated, it has these properties:
 
 ## Constructor
 ```php
-__construct($api_key[, $database_id])
+new Notion($api_key[, $database_id])
 ```
 ### Parameters
 To instantiate a Notion-API object, an API-key is required, and optionally a database_id
