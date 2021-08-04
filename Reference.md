@@ -33,7 +33,7 @@ An array of [databases](https://developers.notion.com/reference/get-databases)
 
 ## get_rows() - Retrieve "rows" from database
 ```php
-get_rows($id[, $filter[, $sorts[, $start_cursor [, $num_rows = 100]]]])
+get_rows($id = null, $filter = null, $sorts = null, $start_cursor = null, $num_rows = 100)
 ```
 ### Parameters
 - `id` = the database ID to retrieve. Pass `null` then `current_database` object property will be used. If `current_database` is also null, Exception is thrown
