@@ -1,4 +1,4 @@
-## Object's accessible properties
+## Object's accessible & writable properties
 When a Notion-API object is instantiated, it has these properties:
 
 `current_database` == The current database ID. Null when unset
