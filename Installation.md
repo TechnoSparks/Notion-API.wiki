@@ -1,1 +1,1 @@
-Simply `git clone` or download raw `Notion.php` file then `require_once()` it to the PHP file that you intend to interact with the Notion API
+Get to a tag in Releases, then simply raw download the `Notion.php` file and `require_once` it in your environment.
