@@ -44,7 +44,7 @@ JSON object containing all databases. [Payload Reference](https://developers.not
 
 ---
 
-## get_pages() - Retrieve pages from database
+## get_pages() - Retrieve pages by querying database
 ```php
 get_pages($id = $REQUIRED, $filter = null, $sorts = null, $start_cursor = null, $num_items = 100)
 ```
@@ -55,16 +55,20 @@ get_pages($id = $REQUIRED, $filter = null, $sorts = null, $start_cursor = null, 
 - `start_cursor` = a pointer to the next page after `num_items`-th item
 - `num_items`:int = number of pages to retrieve from the database. Defaults to `100`
 
+### Returns
+JSON object containing all [Page object](https://developers.notion.com/reference-link/page)s. [Payload Reference](https://developers.notion.com/reference/post-database-query)
+
 ---
 
-## get_block_children() - Retrieve the blocks from a page
+## get_block_children() - Retrieve the blocks from a page or from a parent block
 ```php
-get_page_blocks($id = $REQUIRED, $filter = null, $sorts = null, $start_cursor = null, $num_items = 100)
+get_page_blocks($id = $REQUIRED, $start_cursor = null, $num_items = 100)
 ```
 ### Parameters
-- `id`* = the page ID to retrieve. When `null`, Exception is thrown
-- `filter` = [an array of filter](https://developers.notion.com/reference/post-database-query#post-database-query-filter) to query to the database
-- `sorts` = [an array of sorts](https://developers.notion.com/reference/post-database-query#post-database-query-sort) to query to the database
+- `id`* = the page or block ID to retrieve. When `null`, Exception is thrown
 - `start_cursor` = a pointer to the next page after `num_items`-th item
 - `num_items`:int = number of pages to retrieve from the database. Defaults to `100`
+
+### Returns
+JSON object containing all [Block object](https://developers.notion.com/reference-link/block)s. [Payload Reference](https://developers.notion.com/reference/get-block-children)
 
