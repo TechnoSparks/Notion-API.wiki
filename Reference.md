@@ -62,7 +62,7 @@ JSON object containing all [Page object](https://developers.notion.com/reference
 
 ## get_block_children() - Retrieve the blocks from a page or from a parent block
 ```php
-get_page_blocks($id = $REQUIRED, $start_cursor = null, $num_items = 100)
+get_block_children($id = $REQUIRED, $start_cursor = null, $num_items = 100)
 ```
 ### Parameters
 - `id`* = the page or block ID to retrieve. When `null`, Exception is thrown
