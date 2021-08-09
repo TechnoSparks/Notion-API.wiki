@@ -7,37 +7,50 @@ When a Notion-API object is instantiated, it has these properties:
 
 ## Constructor
 ```php
-new Notion(api_key: $YOUR_API_KEY_HERE[, database: $DATABASE_ID])
+new Notion($api_key = $REQUIRED, $database = null)
 ```
 ### Parameters
 To instantiate a Notion-API object, an API-key is required, and optionally a database_id.
-
+- `api_key`* = Your Notion integration's API key
+- `database` = Database ID for `this` object
 
 ### Returns
-A `Notion` object on success. Exception if missing API key. Does not check for if key is validit.
+A `Notion` object on success. Exception if missing API key. Does not check for if key is valid.
+
+---
+
+## get_database() - Get properties of a database
+```php
+get_database($id = $REQUIRED)
+```
+### Parameters
+- `id`* = the database's ID to get its properties from. When `null` then `$this->current_database` object property will be used. If `$this->current_database` is also `null`, Exception is thrown
+
+### Returns
+[Database object](https://developers.notion.com/reference-link/database). [Payload Reference](https://developers.notion.com/reference/get-database)
 
 ---
 
 ## get_databases() - Retrieve an array of databases
 ```php
-get_databases()
+get_databases($start_cursor = null, $num_databases = 100)
 ```
 ### Parameters
-No arguments
-
+- `start_cursor` = a pointer to the next first item after `num_databases`-th item
+- `num_databases`:int = number of items to retrieve. Defaults to `100` which is also the maximum
 
 ### Returns
-An array of [databases](https://developers.notion.com/reference/get-databases)
+JSON object containing all databases. [Payload Reference](https://developers.notion.com/reference/get-databases)
 
 ---
 
 ## get_pages() - Retrieve pages from database
 ```php
-get_rows(id: $DATABASE_ID, filter: $FILTER_ARRAY, sorts: $SORTS_ARRAY, start_cursor: $START_CURSOR, num_pages: $NUM_OF_ROWS_TO_GET)
+get_rows($id = $REQUIRED, $filter = null, $sorts = null, $start_cursor = null, $num_pages = 100)
 ```
 ### Parameters
-- `id` = the database ID to retrieve. When `null` then `current_database` object property will be used. If `$this->current_database` is also `null`, Exception is thrown
+- `id`* = the database ID to retrieve. When `null` then `$this->current_database` object property will be used. If `$this->current_database` is also `null`, Exception is thrown
 - `filter` = [an array of filter](https://developers.notion.com/reference/post-database-query#post-database-query-filter) to query to the database
 - `sorts` = [an array of sorts](https://developers.notion.com/reference/post-database-query#post-database-query-sort) to query to the database
-- `start_cursor` = a pointer to the next first item (row) in the next page of the database
-- `num_pages` = number of items to retrieve from the database. Defaults to `100`
+- `start_cursor` = a pointer to the next page after `num_pages`-th item
+- `num_pages`:int = number of pages to retrieve from the database. Defaults to `100`
