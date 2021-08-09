@@ -1,1 +1,0 @@
-Get to a tag in Releases, then simply raw download the `Notion.php` file and `require_once` it in your environment.

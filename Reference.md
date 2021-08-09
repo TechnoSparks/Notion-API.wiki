@@ -31,13 +31,13 @@ An array of [databases](https://developers.notion.com/reference/get-databases)
 
 ---
 
-## get_rows() - Retrieve "rows" from database
+## get_pages() - Retrieve pages from database
 ```php
-get_rows(id: $DATABASE_ID, filter: $FILTER_ARRAY, sorts: $SORTS_ARRAY, start_cursor: $START_CURSOR, num_rows: $NUM_OF_ROWS_TO_GET)
+get_rows(id: $DATABASE_ID, filter: $FILTER_ARRAY, sorts: $SORTS_ARRAY, start_cursor: $START_CURSOR, num_pages: $NUM_OF_ROWS_TO_GET)
 ```
 ### Parameters
 - `id` = the database ID to retrieve. When `null` then `current_database` object property will be used. If `$this->current_database` is also `null`, Exception is thrown
 - `filter` = [an array of filter](https://developers.notion.com/reference/post-database-query#post-database-query-filter) to query to the database
 - `sorts` = [an array of sorts](https://developers.notion.com/reference/post-database-query#post-database-query-sort) to query to the database
 - `start_cursor` = a pointer to the next first item (row) in the next page of the database
-- `num_rows` = number of items to retrieve from the database. Defaults to `100`
+- `num_pages` = number of items to retrieve from the database. Defaults to `100`
