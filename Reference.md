@@ -64,6 +64,19 @@ JSON object containing all [Page object](https://developers.notion.com/reference
 
 ---
 
+## get_block() - Retrieve a block's properties
+```php
+get_block($id = $REQUIRED)
+```
+
+### Parameters
+- `id`* = the block ID to retrieve. When `null`, Exception is thrown
+
+### Returns
+[Block object](https://developers.notion.com/reference-link/block). [Payload Reference](https://developers.notion.com/reference/retrieve-a-block)
+
+---
+
 ## get_block_children() - Retrieve the blocks from a page or from a parent block
 ```php
 get_block_children($id = $REQUIRED, $start_cursor = null, $num_items = 100)
@@ -76,4 +89,3 @@ get_block_children($id = $REQUIRED, $start_cursor = null, $num_items = 100)
 
 ### Returns
 JSON object containing all [Block object](https://developers.notion.com/reference-link/block)s. [Payload Reference](https://developers.notion.com/reference/get-block-children)
-
