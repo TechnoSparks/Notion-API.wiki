@@ -9,6 +9,7 @@ When a Notion-API object is instantiated, it has these properties:
 ```php
 new Notion($api_key = $REQUIRED, $database = null)
 ```
+
 ### Parameters
 To instantiate a Notion-API object, an API-key is required, and optionally a database_id.
 - `api_key`* = Your Notion integration's API key
@@ -23,6 +24,7 @@ A `Notion` object on success. Exception if missing API key. Does not check for i
 ```php
 get_database($id = $REQUIRED)
 ```
+
 ### Parameters
 - `id`* = the database's ID to get its properties from. When `null` then `$this->current_database` object property will be used. If `$this->current_database` is also `null`, Exception is thrown
 
@@ -35,6 +37,7 @@ get_database($id = $REQUIRED)
 ```php
 get_databases($start_cursor = null, $num_items = 100)
 ```
+
 ### Parameters
 - `start_cursor` = a pointer to the next first item after `num_items`-th item
 - `num_items`:int = number of items to retrieve. Defaults to `100` which is also the maximum
@@ -48,6 +51,7 @@ JSON object containing all databases. [Payload Reference](https://developers.not
 ```php
 get_pages($id = $REQUIRED, $filter = null, $sorts = null, $start_cursor = null, $num_items = 100)
 ```
+
 ### Parameters
 - `id`* = the database ID to retrieve. When `null` then `$this->current_database` object property will be used. If `$this->current_database` is also `null`, Exception is thrown
 - `filter` = [an array of filter](https://developers.notion.com/reference/post-database-query#post-database-query-filter) to query to the database
@@ -64,6 +68,7 @@ JSON object containing all [Page object](https://developers.notion.com/reference
 ```php
 get_block_children($id = $REQUIRED, $start_cursor = null, $num_items = 100)
 ```
+
 ### Parameters
 - `id`* = the page or block ID to retrieve. When `null`, Exception is thrown
 - `start_cursor` = a pointer to the next page after `num_items`-th item
