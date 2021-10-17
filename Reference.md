@@ -34,6 +34,7 @@ get_database($id = $REQUIRED)
 ---
 
 ## get_databases() - Retrieve an array of databases
+> ⚠️ Warning! This is deprecated. However, `search` method is not implemented yet
 ```php
 get_databases($start_cursor = null, $num_items = 100)
 ```
